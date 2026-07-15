@@ -1,0 +1,96 @@
+/* Custom overrides cho dự án Thời Khóa Biểu - không sửa trực tiếp file gentelella gốc */
+
+.nav-link.is-disabled {
+  cursor: not-allowed;
+  opacity: 0.55;
+}
+.nav-link.is-disabled:hover {
+  background: transparent;
+  color: var(--sidebar-text);
+}
+
+.flash-messages {
+  margin-bottom: var(--space-4, 16px);
+}
+
+/* Flask flash categories -> map sang class alert-* có sẵn của Gentelella */
+.alert-warning { /* đã có sẵn */ }
+.alert-danger,
+.alert-error {
+  color: var(--red);
+  background: var(--red-lt);
+  border-color: #d6393933;
+}
+.alert-message {
+  color: var(--text);
+}
+
+.field-error {
+  color: var(--red, #d63939);
+  font-size: 12.5px;
+  margin-top: 4px;
+}
+
+/* Account dropdown ở topbar (không dùng menu demo có sẵn của main-v4.js
+   vì menu đó trỏ tới các trang tĩnh của bộ Gentelella gốc) */
+.user-menu-wrap {
+  position: relative;
+}
+.user-menu-panel {
+  position: absolute;
+  top: calc(100% + 8px);
+  right: 0;
+  min-width: 200px;
+  z-index: 60;
+}
+.user-menu-panel[hidden] {
+  display: none;
+}
+.user-menu-panel form {
+  margin: 0;
+}
+.user-menu-panel .menu-item {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  text-decoration: none;
+}
+.user-menu-header {
+  padding: 8px 10px 10px;
+  border-bottom: 1px solid var(--border);
+  margin-bottom: 6px;
+}
+.user-menu-header .name {
+  font-weight: 600;
+  font-size: 13.5px;
+  color: var(--text);
+}
+.user-menu-header .role {
+  font-size: 12px;
+  color: var(--text-muted);
+}
+
+/* Bản sao style của .tb-avatar gốc, nhưng đặt tên khác để main-v4.js
+   (viết cho bộ demo tĩnh) không tự gắn menu demo (Profile/Settings/Sign out
+   trỏ tới .html tĩnh) đè lên nút tài khoản thật của ứng dụng. */
+.tb-user-avatar {
+  background: linear-gradient(135deg, var(--primary), var(--primary-dk));
+  width: 32px;
+  height: 32px;
+  font: inherit;
+  color: #fff;
+  cursor: pointer;
+  border: none;
+  border-radius: 50%;
+  justify-content: center;
+  align-items: center;
+  margin-left: 6px;
+  padding: 0;
+  font-size: 11px;
+  font-weight: 600;
+  transition: transform .12s;
+  display: flex;
+}
+.tb-user-avatar:hover {
+  transform: scale(1.06);
+}

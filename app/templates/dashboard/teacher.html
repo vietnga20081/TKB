@@ -1,0 +1,53 @@
+{% extends "base.html" %}
+
+{% block pretitle %}Tổng quan{% endblock %}
+{% block page_heading %}Chào mừng, {{ current_user.full_name }}{% endblock %}
+
+{% block content %}
+
+<div class="row col-1">
+  <div class="card">
+    <div class="card-header">
+      <div class="card-title">Lớp quản lý</div>
+    </div>
+    <div class="card-body">
+      {% if classes %}
+        <div class="list-group" style="border:none">
+          {% for c in classes %}
+          <div class="list-group-item" style="cursor:default">
+            <span style="display:inline-flex;align-items:center;gap:8px">
+              <span style="width:10px;height:10px;border-radius:50%;background:{{ c.color }};display:inline-block"></span>
+              {{ c.name }}
+            </span>
+            <span class="meta">
+              {% if c.id in scheduled_class_ids %}
+                <span class="status status-green">Đã có lịch tuần này</span>
+              {% else %}
+                <span class="status status-yellow">Chưa có lịch tuần này</span>
+              {% endif %}
+            </span>
+          </div>
+          {% endfor %}
+        </div>
+      {% else %}
+        <p style="color:var(--text-muted);margin:0">Bạn chưa được phân công quản lý lớp nào. Admin sẽ gán lớp cho bạn ở <strong>Phase 3</strong>.</p>
+      {% endif %}
+    </div>
+  </div>
+</div>
+
+<div class="row col-1" style="margin-top:16px">
+  <div class="card">
+    <div class="card-header">
+      <div class="card-title">Lịch tuần (Thứ 2 {{ week_start.strftime('%d/%m/%Y') }})</div>
+    </div>
+    <div class="card-body">
+      <p style="color:var(--text-muted);margin:0">
+        Chi tiết thời khóa biểu theo từng ngày (Tiêu đề / Nội dung / Ghi chú / Icon) sẽ hiển thị đầy đủ ở
+        <strong>Phase 5</strong>. Ở đây tạm hiển thị lớp nào đã có lịch cho tuần hiện tại.
+      </p>
+    </div>
+  </div>
+</div>
+
+{% endblock %}

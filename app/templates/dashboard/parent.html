@@ -1,0 +1,66 @@
+{% extends "base.html" %}
+
+{% block pretitle %}Tổng quan{% endblock %}
+{% block page_heading %}Chào mừng, {{ current_user.full_name }}{% endblock %}
+
+{% block content %}
+
+<div class="row col-1">
+  <div class="card">
+    <div class="card-header">
+      <div class="card-title">Danh sách lớp của con</div>
+    </div>
+    <div class="card-body">
+      {% if classes %}
+        <div class="list-group" style="border:none">
+          {% for c in classes %}
+          <div class="list-group-item" style="cursor:default">
+            <span style="display:inline-flex;align-items:center;gap:8px">
+              <span style="width:10px;height:10px;border-radius:50%;background:{{ c.color }};display:inline-block"></span>
+              {{ c.name }}
+            </span>
+            <span class="meta">
+              {% if c.teacher %}GV: {{ c.teacher.full_name }}{% else %}Chưa có GV{% endif %}
+            </span>
+          </div>
+          {% endfor %}
+        </div>
+      {% else %}
+        <p style="color:var(--text-muted);margin:0">Bạn chưa được liên kết với lớp nào. Admin sẽ liên kết ở <strong>Phase 4</strong>.</p>
+      {% endif %}
+    </div>
+  </div>
+</div>
+
+<div class="row col-1" style="margin-top:16px">
+  <div class="card">
+    <div class="card-header">
+      <div class="card-title">Lịch tuần (Thứ 2 {{ week_start.strftime('%d/%m/%Y') }})</div>
+    </div>
+    <div class="card-body">
+      {% if classes %}
+        <div class="list-group" style="border:none">
+          {% for c in classes %}
+          <div class="list-group-item" style="cursor:default">
+            {{ c.name }}
+            <span class="meta">
+              {% if c.id in scheduled_class_ids %}
+                <span class="status status-green">Đã có lịch tuần này</span>
+              {% else %}
+                <span class="status status-yellow">Chưa có lịch tuần này</span>
+              {% endif %}
+            </span>
+          </div>
+          {% endfor %}
+        </div>
+        <p style="color:var(--text-muted);margin:12px 0 0">
+          Xem chi tiết, đổi tuần, in và tải PDF sẽ có ở <strong>Phase 9</strong>.
+        </p>
+      {% else %}
+        <p style="color:var(--text-muted);margin:0">Chưa có lớp để hiển thị lịch tuần.</p>
+      {% endif %}
+    </div>
+  </div>
+</div>
+
+{% endblock %}

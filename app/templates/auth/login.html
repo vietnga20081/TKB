@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Đăng nhập | {{ site_name }}</title>
+<link rel="icon" href="{{ url_for('static', filename='gentelella/images/favicon.svg') }}" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link rel="manifest" href="{{ url_for('static', filename='gentelella/site.webmanifest') }}">
+<meta name="theme-color" content="#1ABB9C" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#1a2332" media="(prefers-color-scheme: dark)">
+<script>(function(){try{var t=localStorage.getItem('theme');var d=window.matchMedia('(prefers-color-scheme: dark)').matches;var theme=t||(d?'dark':'light');document.documentElement.setAttribute('data-theme',theme);}catch(e){}})();</script>
+<script type="module" crossorigin src="{{ url_for('static', filename='gentelella/js/rolldown-runtime-DEgBLETi.js') }}"></script>
+<script type="module" crossorigin src="{{ url_for('static', filename='gentelella/js/toast-DgCSlJPv.js') }}"></script>
+<script type="module" crossorigin src="{{ url_for('static', filename='gentelella/js/main-v4-XS3-MbCI.js') }}"></script>
+<link rel="stylesheet" crossorigin href="{{ url_for('static', filename='gentelella/assets/main-v4-DDS6x4g-.css') }}">
+<link rel="stylesheet" href="{{ url_for('static', filename='custom/css/app.css') }}">
+</head>
+<body>
+
+<div class="auth-page">
+  <div class="auth-card">
+    <div class="auth-brand">
+      <div class="brand-icon">TKB</div>
+      <div class="brand-name">{{ site_name }}</div>
+    </div>
+
+    <div class="auth-title">Đăng nhập</div>
+    <div class="auth-subtitle">Đăng nhập để quản lý thời khóa biểu.</div>
+
+    {% with messages = get_flashed_messages(with_categories=true) %}
+      {% if messages %}
+        <div class="flash-messages">
+          {% for category, message in messages %}
+            <div class="alert alert-{{ category }}">{{ message }}</div>
+          {% endfor %}
+        </div>
+      {% endif %}
+    {% endwith %}
+
+    <form method="POST" action="{{ url_for('auth.login', next=request.args.get('next')) }}" novalidate data-real-submit>
+      {{ form.hidden_tag() }}
+
+      <div class="form-group">
+        {{ form.email.label(class="form-label") }}
+        <div class="input-group">
+          <svg class="input-icon" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="2" y="3" width="12" height="10" rx="1.5"/><path d="M2 5l6 4 6-4"/></svg>
+          {{ form.email(class="form-control", placeholder="you@company.com", autofocus=true) }}
+        </div>
+        {% for err in form.email.errors %}<div class="field-error">{{ err }}</div>{% endfor %}
+      </div>
+
+      <div class="form-group">
+        {{ form.password.label(class="form-label") }}
+        <div class="input-group">
+          <svg class="input-icon" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="7" width="10" height="7" rx="1.5"/><path d="M5 7V5a3 3 0 016 0v2"/></svg>
+          {{ form.password(class="form-control", placeholder="••••••••") }}
+        </div>
+        {% for err in form.password.errors %}<div class="field-error">{{ err }}</div>{% endfor %}
+      </div>
+
+      <div class="auth-actions">
+        <label class="form-check">
+          {{ form.remember() }} {{ form.remember.label.text }}
+        </label>
+      </div>
+
+      {{ form.submit(class="btn btn-primary", style="width:100%;justify-content:center;height:38px") }}
+    </form>
+  </div>
+</div>
+
+</body>
+</html>

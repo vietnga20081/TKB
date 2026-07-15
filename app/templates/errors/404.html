@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>404 - Không tìm thấy trang | {{ site_name }}</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="{{ url_for('static', filename='gentelella/assets/main-v4-DDS6x4g-.css') }}">
+</head>
+<body>
+<div class="error-page">
+  <div class="error-content">
+    <div class="error-code">404</div>
+    <div class="error-title">Không tìm thấy trang</div>
+    <p class="error-message">Trang bạn tìm không tồn tại hoặc đã bị di chuyển.</p>
+    <div class="error-actions">
+      <a class="btn btn-primary" href="{{ url_for('dashboard.index') }}">Về Dashboard</a>
+    </div>
+  </div>
+</div>
+</body>
+</html>
